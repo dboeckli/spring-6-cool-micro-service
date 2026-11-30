@@ -83,6 +83,9 @@ public class KafkaHealthIndicator implements HealthIndicator {
                 .build();
         }
         catch (Exception ex) {
+            if (ex instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
             wasDownLastCheck = true;
             log.warn("### Kafka Server connection down to {}", kafkaBootstrapServers, ex);
             return Health.down(ex).withDetail("kafkaBootstrapServers", kafkaBootstrapServers).build();

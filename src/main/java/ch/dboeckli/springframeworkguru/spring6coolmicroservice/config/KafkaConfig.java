@@ -6,4 +6,7 @@ public class KafkaConfig {
 
     public static final String DRINK_PREPARED_TOPIC = "drink.prepared";
 
+    private KafkaConfig() {
+    }
+
 }

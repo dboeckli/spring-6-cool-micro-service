@@ -34,10 +34,10 @@ class KafkaConfigIT {
             });
 
             await().atMost(30, TimeUnit.SECONDS).untilAsserted(() -> {
-                ListConsumerGroupsResult consumerGroupsResult = adminClient.listConsumerGroups();
-                Collection<ConsumerGroupListing> groups = consumerGroupsResult.all().get(5, TimeUnit.SECONDS);
+                ListGroupsResult groupsResult = adminClient.listGroups();
+                Collection<GroupListing> groups = groupsResult.all().get(5, TimeUnit.SECONDS);
 
-                assertThat(groups).extracting(ConsumerGroupListing::groupId).contains(GROUP_ID);
+                assertThat(groups).extracting(GroupListing::groupId).contains(GROUP_ID);
             });
         }
     }
