@@ -3,16 +3,7 @@ spring:
     name: spring-6-cool-micro-service
 
   kafka:
-
-    #bootstrap-servers: localhost:9092
-    bootstrap-servers: "[::1]:29092"
-    admin:
-      properties:
-        #bootstrap-servers: localhost:9092
-        bootstrap-servers: "[::1]:29092"
     consumer:
-      #bootstrap-servers: localhost:9092
-      bootstrap-servers: "[::1]:29092"
       group-id: sfg
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
@@ -20,8 +11,6 @@ spring:
       properties:
         spring.json.trusted.packages: "*"
     producer:
-      #bootstrap-servers: localhost:9092
-      bootstrap-servers: "[::1]:29092"
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 

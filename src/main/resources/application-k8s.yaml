@@ -7,11 +7,7 @@ spring:
 
   docker:
     compose:
-      enabled: true
-      stop:
-        command: down
-      skip:
-        in-tests: true
+      enabled: false
 
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
