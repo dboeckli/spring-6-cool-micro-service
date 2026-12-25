@@ -3,6 +3,7 @@ package ch.dboeckli.springframeworkguru.spring6coolmicroservice.health;
 import org.apache.kafka.clients.admin.AdminClient;
 import org.apache.kafka.clients.admin.DescribeClusterResult;
 import org.apache.kafka.clients.admin.GroupListing;
+import org.apache.kafka.clients.admin.ListGroupsOptions;
 import org.apache.kafka.clients.admin.ListGroupsResult;
 import org.apache.kafka.clients.admin.ListTopicsResult;
 import org.apache.kafka.clients.admin.TopicListing;
@@ -45,8 +46,14 @@ class KafkaHealthIndicatorTest {
 
             KafkaHealthIndicator indicator = newIndicator(successfulTemplate());
 
-            assertThat(indicator.health().getStatus()).isEqualTo(Status.UP);
-            assertThat(indicator.health().getStatus()).isEqualTo(Status.UP);
+            try {
+                assertThat(indicator.health().getStatus()).isEqualTo(Status.UP);
+                assertThat(indicator.health().getStatus()).isEqualTo(Status.UP);
+                adminClientStatic.verify(() -> AdminClient.create(ArgumentMatchers.<Map<String, Object>>any()));
+            }
+            finally {
+                indicator.shutdown();
+            }
         }
     }
 
@@ -118,7 +125,7 @@ class KafkaHealthIndicatorTest {
 
         ListGroupsResult groupsResult = mock(ListGroupsResult.class);
         when(groupsResult.all()).thenReturn(KafkaFuture.<Collection<GroupListing>>completedFuture(List.of()));
-        when(adminClient.listGroups()).thenReturn(groupsResult);
+        when(adminClient.listGroups(any(ListGroupsOptions.class))).thenReturn(groupsResult);
 
         DescribeClusterResult cluster = mock(DescribeClusterResult.class);
         when(cluster.clusterId()).thenReturn(KafkaFuture.completedFuture("test-cluster"));
