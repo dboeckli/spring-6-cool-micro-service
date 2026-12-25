@@ -2,14 +2,6 @@ spring:
   application:
     name: spring-6-cool-micro-service
 
-  docker:
-    compose:
-      enabled: true
-      stop:
-        command: down
-      skip:
-        in-tests: false
-
   kafka:
 
     #bootstrap-servers: localhost:9092
