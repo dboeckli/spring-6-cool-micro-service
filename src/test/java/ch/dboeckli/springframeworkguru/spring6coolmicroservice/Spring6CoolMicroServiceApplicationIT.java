@@ -30,7 +30,7 @@ class Spring6CoolMicroServiceApplicationIT {
     static final ComposeContainer COMPOSE_CONTAINER = ComposeTestSupport
         .composeContainer(Spring6CoolMicroServiceApplicationIT.class)
         .withExposedService(ComposeTestSupport.KAFKA_SERVICE, ComposeTestSupport.KAFKA_PORT,
-                Wait.forListeningPort().withStartupTimeout(Duration.ofMinutes(5)));
+                Wait.forHealthcheck().withStartupTimeout(Duration.ofMinutes(5)));
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
